@@ -198,8 +198,8 @@ body:hover #balken {
   position: fixed;
   /* unten rechts, wie in der Skizze:
      genau auf einer Reihe des Rasters (12 Felder von oben) */
-  top: calc(var(--feld) * 12);
-  left: 68vw;
+  top: calc(var(--feld) * 10);
+  left: 58vw;
   width: max-content;
   margin: 0;
   /* Balken genau so hoch wie ein Feld vom Schachbrett */
@@ -210,9 +210,10 @@ body:hover #balken {
   font-family: 'Faustina', serif;
   font-style: italic;
   font-weight: 700;
+  letter-spacing: 0.05em;
   font-size: calc(var(--feld) * 0.45);
   color: black;
-  background-color: rgba(255, 255, 255, 0.8);   /* weiss, 80% deckend */
+  background-color: rgba(255, 255, 255, 1);   /* weiss, 80% deckend */
   /* weisser Schein nach aussen */
   box-shadow: 0 0 calc(var(--feld) * 0.5) calc(var(--feld) * 0.15) rgba(255, 255, 255, 0.9);
   opacity: 0;
