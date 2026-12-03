@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chessboard</title>
-  <!-- Schrift Faustina (Medium) von Google Fonts -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Faustina:wght@500&display=swap">
+  <title>Startseite</title>
+  <!-- Schrift Faustina (Bold Italic) von Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Faustina:ital,wght@1,700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -37,6 +37,21 @@
   <div class="zone z23"></div>
   <div class="zone z24"></div>
   <div class="zone z25"></div>
+
+  <!-- ==========================================
+       SPIEL
+       ========================================== -->
+
+  <!-- Das Ziel: 1 Feld breit, über die ganze Höhe, unsichtbar -->
+  <!-- Ist die Maus hier, wandert die schmale Stelle vom Brett genau hierhin -->
+  <!-- Klick darauf startet die Funktion spielStarten() in script.js -->
+  <div id="ziel" onclick="spielStarten()"></div>
+
+  <!-- Farbverlauf über die ganze Höhe: pink, hellblau, grün, hellblau, pink -->
+  <div id="verlauf"></div>
+
+  <!-- Jeder Buchstabe ist ein eigenes span: --i = Reihenfolge beim Tippen -->
+  <p id="hinweis" aria-label="Click to start the game"><span style="--i: 0">C</span><span style="--i: 1">l</span><span style="--i: 2">i</span><span style="--i: 3">c</span><span style="--i: 4">k</span><span style="--i: 5">&nbsp;</span><span style="--i: 6">t</span><span style="--i: 7">o</span><span style="--i: 8">&nbsp;</span><span style="--i: 9">s</span><span style="--i: 10">t</span><span style="--i: 11">a</span><span style="--i: 12">r</span><span style="--i: 13">t</span><span style="--i: 14">&nbsp;</span><span style="--i: 15">t</span><span style="--i: 16">h</span><span style="--i: 17">e</span><span style="--i: 18">&nbsp;</span><span style="--i: 19">g</span><span style="--i: 20">a</span><span style="--i: 21">m</span><span style="--i: 22">e</span></p>
 
   <!-- Das Schachbrett: viele Spalten nebeneinander -->
   <!-- "a" beginnt oben mit Schwarz, "b" mit Weiss -->
@@ -217,23 +232,7 @@
   <!-- ==========================================
        SPIEL: roter Balken oben
        ========================================== -->
-  <div id="balken">
-
-    <!-- Bereich mit Farbverlauf: rot, weiss, grün, weiss, rot -->
-    <!-- Wird nur sichtbar, wenn die Maus in die Nähe kommt -->
-    <div id="zone">
-
-      <!-- Das eigentliche Ziel: der grüne Punkt in der Mitte -->
-      <!-- Klick darauf startet die Funktion spielStarten() in script.js -->
-      <div id="ziel" onclick="spielStarten()"></div>
-
-      <!-- Erscheint nur, wenn die Maus genau auf dem Ziel ist -->
-      <!-- Jeder Buchstabe ist ein eigenes span: --i = Reihenfolge beim Tippen -->
-      <p id="hinweis" aria-label="Click to start the game"><span style="--i: 0">C</span><span style="--i: 1">l</span><span style="--i: 2">i</span><span style="--i: 3">c</span><span style="--i: 4">k</span><span style="--i: 5">&nbsp;</span><span style="--i: 6">t</span><span style="--i: 7">o</span><span style="--i: 8">&nbsp;</span><span style="--i: 9">s</span><span style="--i: 10">t</span><span style="--i: 11">a</span><span style="--i: 12">r</span><span style="--i: 13">t</span><span style="--i: 14">&nbsp;</span><span style="--i: 15">t</span><span style="--i: 16">h</span><span style="--i: 17">e</span><span style="--i: 18">&nbsp;</span><span style="--i: 19">g</span><span style="--i: 20">a</span><span style="--i: 21">m</span><span style="--i: 22">e</span></p>
-
-    </div>
-
-  </div>
+  <div id="balken"></div>
 
   <!-- Weisser Bildschirm nach dem Klick -->
   <div id="weiss"></div>
