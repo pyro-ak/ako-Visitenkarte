@@ -177,7 +177,7 @@ body:hover #balken {
   top: 0;
   left: 17vw;
   width: calc(var(--feld) * 2);   /* 2 Felder breit, Ziel in der Mitte */
-  height: 100vh;
+  height: 12px;                   /* nur an der oberen Kante, gleich hoch wie der Balken */
   /* pink -> hellblau -> grün -> hellblau -> pink */
   background-image: linear-gradient(to right, #FFB5E7, #E5F0FE, #B6DB00, #E5F0FE, #FFB5E7);
   opacity: 0;                     /* zuerst unsichtbar */
