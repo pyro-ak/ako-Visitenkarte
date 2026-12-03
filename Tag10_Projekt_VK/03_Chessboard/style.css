@@ -154,8 +154,8 @@ body:hover #balken {
 #zone {
   position: absolute;
   top: 0;
-  left: 16vw;
-  width: 5vw;
+  left: 17vw;
+  width: calc(var(--feld) * 2);   /* Verlauf: 2 Felder breit */
   height: 100%;
   /* Verlauf: pink -> hellblau -> grün -> hellblau -> pink */
   background-image: linear-gradient(to right, #FFB5E7, #E5F0FE, #B6DB00, #E5F0FE, #FFB5E7);
@@ -175,8 +175,8 @@ body:hover #balken {
 #ziel {
   position: absolute;
   top: 0;
-  left: calc(50% - 0.4vw);      /* genau in der Mitte vom Verlauf */
-  width: 0.8vw;
+  left: calc(var(--feld) * 0.5); /* genau in der Mitte vom Verlauf */
+  width: var(--feld);             /* Ziel: genau 1 Feld breit */
   height: 100%;
   cursor: pointer;
 }
