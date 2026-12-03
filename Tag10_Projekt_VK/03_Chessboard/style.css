@@ -153,12 +153,12 @@ body:hover #balken {
    Position und Breite hier ändern
    ========================================== */
 
-/* Unsichtbares Ziel: 1 Feld breit, über die ganze Höhe */
+/* Unsichtbares Ziel: 2 Felder breit, über die ganze Höhe */
 #ziel {
   position: fixed;
   top: 0;
-  left: calc(17vw + var(--feld) * 0.5);
-  width: var(--feld);
+  left: 17vw;
+  width: calc(var(--feld) * 2);
   height: 100vh;
   z-index: 5;                   /* liegt über allem anderen */
   cursor: pointer;
@@ -176,20 +176,19 @@ body:hover #balken {
   position: fixed;
   top: 0;
   left: 17vw;
-  width: calc(var(--feld) * 2);   /* 2 Felder breit, Ziel in der Mitte */
+  width: calc(var(--feld) * 2);   /* 2 Felder breit, genau über dem Ziel */
   height: 12px;                   /* nur an der oberen Kante, gleich hoch wie der Balken */
   /* pink -> hellblau -> grün -> hellblau -> pink */
   background-image: linear-gradient(to right, #FFB5E7, #E5F0FE, #B6DB00, #E5F0FE, #FFB5E7);
   opacity: 0;                     /* zuerst unsichtbar */
   pointer-events: none;
   z-index: 4;
-  transition: opacity 0.6s ease-in-out;
+  transition: opacity 0.3s ease-in-out;
 }
 
-/* Maus auf dem Ziel: der Verlauf ploppt auf */
+/* Maus auf dem Ziel: der Verlauf ploppt sofort auf */
 #ziel:hover ~ #verlauf {
   opacity: 1;
-  transition-delay: 0.4s;         /* kurz warten, bis das Brett nachgerutscht ist */
 }
 
 
@@ -230,13 +229,12 @@ body:hover #balken {
 /* Maus auf dem Ziel: Hintergrund erscheint ... */
 #ziel:hover ~ #hinweis {
   opacity: 1;
-  transition-delay: 0.4s;
 }
 
 /* ... und die Buchstaben erscheinen einer nach dem anderen (Typewriter) */
 #ziel:hover ~ #hinweis span {
   opacity: 1;
-  transition-delay: calc(0.6s + var(--i) * 0.07s);
+  transition-delay: calc(var(--i) * 0.07s);
 }
 
 
