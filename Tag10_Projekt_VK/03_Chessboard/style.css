@@ -1,0 +1,284 @@
+/* ==========================================
+   GRUNDEINSTELLUNGEN
+   ========================================== */
+
+:root {
+  --feld: calc(100vh / 15);     /* Grösse eines Feldes: 15 Felder hoch */
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;             /* nichts scrollt */
+  background-color: white;
+}
+
+
+/* ==========================================
+   DAS SCHACHBRETT
+   ========================================== */
+
+#brett {
+  display: flex;
+  height: 100vh;
+  width: max-content;
+
+  /* Ohne Maus: die verzerrte Stelle steht in der Mitte */
+  transform: translateX(calc(50vw - 70.71 * var(--feld)));
+
+  /* Langsames, weiches Nachgleiten */
+  transition: transform 2.5s ease-out;
+}
+
+
+/* ==========================================
+   DIE FELDER
+   Breite = Feldgrösse mal --f
+   Aussen ist --f genau 1 -> exakt quadratisch
+   ========================================== */
+
+.spalte {
+  flex-shrink: 0;
+  width: calc(var(--feld) * var(--f));
+  height: 100vh;
+  background-size: 100% calc(var(--feld) * 2);
+}
+
+/* Spalte beginnt mit Schwarz */
+.a {
+  background-image: linear-gradient(black 50%, white 50%);
+}
+
+/* Spalte beginnt mit Weiss */
+.b {
+  background-image: linear-gradient(white 50%, black 50%);
+}
+
+
+/* ==========================================
+   HOVER-STREIFEN
+   25 unsichtbare Streifen, jeder 4vw breit.
+   "~" = wirkt auf das Brett, das danach kommt.
+   ========================================== */
+
+.zone {
+  position: fixed;
+  top: 0;
+  width: 4vw;
+  height: 100vh;
+  z-index: 2;                   /* liegt über dem Brett */
+}
+
+.z1 { left: 0vw; }
+.z2 { left: 4vw; }
+.z3 { left: 8vw; }
+.z4 { left: 12vw; }
+.z5 { left: 16vw; }
+.z6 { left: 20vw; }
+.z7 { left: 24vw; }
+.z8 { left: 28vw; }
+.z9 { left: 32vw; }
+.z10 { left: 36vw; }
+.z11 { left: 40vw; }
+.z12 { left: 44vw; }
+.z13 { left: 48vw; }
+.z14 { left: 52vw; }
+.z15 { left: 56vw; }
+.z16 { left: 60vw; }
+.z17 { left: 64vw; }
+.z18 { left: 68vw; }
+.z19 { left: 72vw; }
+.z20 { left: 76vw; }
+.z21 { left: 80vw; }
+.z22 { left: 84vw; }
+.z23 { left: 88vw; }
+.z24 { left: 92vw; }
+.z25 { left: 96vw; }
+
+
+/* Maus über Streifen -> verzerrte Stelle wandert dorthin */
+.z1:hover ~ #brett { transform: translateX(calc(2vw - 70.71 * var(--feld))); }
+.z2:hover ~ #brett { transform: translateX(calc(6vw - 70.71 * var(--feld))); }
+.z3:hover ~ #brett { transform: translateX(calc(10vw - 70.71 * var(--feld))); }
+.z4:hover ~ #brett { transform: translateX(calc(14vw - 70.71 * var(--feld))); }
+.z5:hover ~ #brett { transform: translateX(calc(18vw - 70.71 * var(--feld))); }
+.z6:hover ~ #brett { transform: translateX(calc(22vw - 70.71 * var(--feld))); }
+.z7:hover ~ #brett { transform: translateX(calc(26vw - 70.71 * var(--feld))); }
+.z8:hover ~ #brett { transform: translateX(calc(30vw - 70.71 * var(--feld))); }
+.z9:hover ~ #brett { transform: translateX(calc(34vw - 70.71 * var(--feld))); }
+.z10:hover ~ #brett { transform: translateX(calc(38vw - 70.71 * var(--feld))); }
+.z11:hover ~ #brett { transform: translateX(calc(42vw - 70.71 * var(--feld))); }
+.z12:hover ~ #brett { transform: translateX(calc(46vw - 70.71 * var(--feld))); }
+.z13:hover ~ #brett { transform: translateX(calc(50vw - 70.71 * var(--feld))); }
+.z14:hover ~ #brett { transform: translateX(calc(54vw - 70.71 * var(--feld))); }
+.z15:hover ~ #brett { transform: translateX(calc(58vw - 70.71 * var(--feld))); }
+.z16:hover ~ #brett { transform: translateX(calc(62vw - 70.71 * var(--feld))); }
+.z17:hover ~ #brett { transform: translateX(calc(66vw - 70.71 * var(--feld))); }
+.z18:hover ~ #brett { transform: translateX(calc(70vw - 70.71 * var(--feld))); }
+.z19:hover ~ #brett { transform: translateX(calc(74vw - 70.71 * var(--feld))); }
+.z20:hover ~ #brett { transform: translateX(calc(78vw - 70.71 * var(--feld))); }
+.z21:hover ~ #brett { transform: translateX(calc(82vw - 70.71 * var(--feld))); }
+.z22:hover ~ #brett { transform: translateX(calc(86vw - 70.71 * var(--feld))); }
+.z23:hover ~ #brett { transform: translateX(calc(90vw - 70.71 * var(--feld))); }
+.z24:hover ~ #brett { transform: translateX(calc(94vw - 70.71 * var(--feld))); }
+.z25:hover ~ #brett { transform: translateX(calc(98vw - 70.71 * var(--feld))); }
+
+
+/* ==========================================
+   SPIEL: DER PINKE BALKEN
+   Versteckt oberhalb des Bildschirms.
+   Bewegt sich die Maus auf der Seite (body:hover),
+   slidet er von oben herab.
+   ========================================== */
+
+#balken {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 12px;
+  background-color: #FFB5E7;
+  z-index: 3;                   /* liegt über den Hover-Streifen */
+  transform: translateY(-100%); /* versteckt oben */
+  transition: transform 0.6s ease-out;
+}
+
+body:hover #balken {
+  transform: translateY(0);     /* slidet herunter */
+}
+
+
+/* ---------- Der Bereich mit Farbverlauf ---------- */
+/* Position und Breite hier ändern */
+
+#zone {
+  position: absolute;
+  top: 0;
+  left: 16vw;
+  width: 5vw;
+  height: 100%;
+  /* Verlauf: pink -> hellblau -> grün -> hellblau -> pink */
+  background-image: linear-gradient(to right, #FFB5E7, #E5F0FE, #B6DB00, #E5F0FE, #FFB5E7);
+  opacity: 0;                   /* zuerst unsichtbar */
+  transition: opacity 0.6s ease-in-out;
+}
+
+/* Maus in der Nähe: der Verlauf blendet sich ein */
+#zone:hover {
+  opacity: 1;
+}
+
+
+/* ---------- Das Ziel (grüne Mitte) ---------- */
+/* kleiner = schwieriger */
+
+#ziel {
+  position: absolute;
+  top: 0;
+  left: calc(50% - 0.4vw);      /* genau in der Mitte vom Verlauf */
+  width: 0.8vw;
+  height: 100%;
+  cursor: pointer;
+}
+
+
+/* ---------- "Click to start the game" ---------- */
+
+#hinweis {
+  position: fixed;
+  /* unten rechts, ca. im goldenen Schnitt (61.8%)
+     und genau auf einer Reihe des Rasters (9 Felder von oben) */
+  top: calc(var(--feld) * 9);
+  left: 61.8vw;
+  width: max-content;
+  margin: 0;
+  /* Balken genau so hoch wie ein Feld vom Schachbrett */
+  height: var(--feld);
+  line-height: var(--feld);
+  padding: 0 calc(var(--feld) * 0.4);
+  white-space: nowrap;
+  font-family: 'Faustina', serif;
+  font-weight: 500;
+  font-size: calc(var(--feld) * 0.45);
+  color: black;
+  background-color: rgba(255, 255, 255, 0.75);  /* weiss, leicht transparent */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* Jeder Buchstabe ist zuerst unsichtbar */
+#hinweis span {
+  opacity: 0;
+}
+
+/* Maus genau auf dem Ziel: Hintergrund erscheint ... */
+#ziel:hover ~ #hinweis {
+  opacity: 1;
+}
+
+/* ... und die Buchstaben erscheinen einer nach dem anderen (Typewriter) */
+#ziel:hover ~ #hinweis span {
+  opacity: 1;
+  transition-delay: calc(var(--i) * 0.07s);
+}
+
+
+/* ==========================================
+   NACH DEM KLICK
+   Die Animationen werden in script.js gestartet
+   ========================================== */
+
+/* Weisser Bildschirm */
+#weiss {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: white;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Der Satz: zuerst versteckt, script.js zeigt ihn an */
+#satz {
+  display: none;
+  position: fixed;
+  /* unten rechts, ca. im goldenen Schnitt (61.8%)
+     und genau auf einer Reihe des Rasters (9 Felder von oben) */
+  top: calc(var(--feld) * 9);
+  left: 61.8vw;
+  width: max-content;
+  margin: 0;
+  /* Balken genau so hoch wie ein Feld vom Schachbrett */
+  height: var(--feld);
+  line-height: var(--feld);
+  padding: 0 calc(var(--feld) * 0.4);
+  white-space: nowrap;
+  font-family: 'Faustina', serif;
+  font-weight: 500;
+  font-size: calc(var(--feld) * 0.45);
+  color: black;
+  background-color: rgba(255, 255, 255, 0.75);
+  pointer-events: none;
+  z-index: 11;
+}
+
+/* Typewriter: jeder Buchstabe erscheint nacheinander.
+   4s warten (2.5s Fade + 1.5s Pause), dann alle 0.08s ein Buchstabe */
+#satz span {
+  animation: tippen 0.1s steps(1) both;
+  animation-delay: calc(4s + var(--i) * 0.08s);
+}
+
+@keyframes tippen {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes einblenden {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}

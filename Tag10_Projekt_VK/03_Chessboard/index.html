@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Startseite</title>
+  <!-- Schrift Faustina (Medium) von Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Faustina:wght@500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Unsichtbare Streifen über dem ganzen Bildschirm. -->
+  <!-- Fährt die Maus über einen Streifen, wandert die verzerrte Stelle dorthin. -->
+  <div class="zone z1"></div>
+  <div class="zone z2"></div>
+  <div class="zone z3"></div>
+  <div class="zone z4"></div>
+  <div class="zone z5"></div>
+  <div class="zone z6"></div>
+  <div class="zone z7"></div>
+  <div class="zone z8"></div>
+  <div class="zone z9"></div>
+  <div class="zone z10"></div>
+  <div class="zone z11"></div>
+  <div class="zone z12"></div>
+  <div class="zone z13"></div>
+  <div class="zone z14"></div>
+  <div class="zone z15"></div>
+  <div class="zone z16"></div>
+  <div class="zone z17"></div>
+  <div class="zone z18"></div>
+  <div class="zone z19"></div>
+  <div class="zone z20"></div>
+  <div class="zone z21"></div>
+  <div class="zone z22"></div>
+  <div class="zone z23"></div>
+  <div class="zone z24"></div>
+  <div class="zone z25"></div>
+
+  <!-- Das Schachbrett: viele Spalten nebeneinander -->
+  <!-- "a" beginnt oben mit Schwarz, "b" mit Weiss -->
+  <!-- --f = Breite der Spalte (1 = genau quadratisch, kleiner = schmaler) -->
+  <div id="brett">
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 0.99"></div>
+    <div class="spalte b" style="--f: 0.97"></div>
+    <div class="spalte a" style="--f: 0.92"></div>
+    <div class="spalte b" style="--f: 0.85"></div>
+    <div class="spalte a" style="--f: 0.76"></div>
+    <div class="spalte b" style="--f: 0.65"></div>
+    <div class="spalte a" style="--f: 0.54"></div>
+    <div class="spalte b" style="--f: 0.45"></div>
+    <div class="spalte a" style="--f: 0.37"></div>
+    <div class="spalte b" style="--f: 0.31"></div>
+    <div class="spalte a" style="--f: 0.26"></div>
+    <div class="spalte b" style="--f: 0.22"></div>
+    <div class="spalte a" style="--f: 0.19"></div>
+    <div class="spalte b" style="--f: 0.17"></div>
+    <div class="spalte a" style="--f: 0.15"></div>
+    <div class="spalte b" style="--f: 0.14"></div>
+    <div class="spalte a" style="--f: 0.13"></div>
+    <div class="spalte b" style="--f: 0.12"></div>
+    <div class="spalte a" style="--f: 0.11"></div>
+    <div class="spalte b" style="--f: 0.11"></div>
+    <div class="spalte a" style="--f: 0.10"></div>
+    <div class="spalte b" style="--f: 0.10"></div>
+    <div class="spalte a" style="--f: 0.10"></div>
+    <div class="spalte b" style="--f: 0.10"></div>
+    <div class="spalte a" style="--f: 0.10"></div>
+    <div class="spalte b" style="--f: 0.10"></div>
+    <div class="spalte a" style="--f: 0.11"></div>
+    <div class="spalte b" style="--f: 0.11"></div>
+    <div class="spalte a" style="--f: 0.12"></div>
+    <div class="spalte b" style="--f: 0.13"></div>
+    <div class="spalte a" style="--f: 0.14"></div>
+    <div class="spalte b" style="--f: 0.15"></div>
+    <div class="spalte a" style="--f: 0.17"></div>
+    <div class="spalte b" style="--f: 0.19"></div>
+    <div class="spalte a" style="--f: 0.22"></div>
+    <div class="spalte b" style="--f: 0.26"></div>
+    <div class="spalte a" style="--f: 0.31"></div>
+    <div class="spalte b" style="--f: 0.37"></div>
+    <div class="spalte a" style="--f: 0.45"></div>
+    <div class="spalte b" style="--f: 0.54"></div>
+    <div class="spalte a" style="--f: 0.65"></div>
+    <div class="spalte b" style="--f: 0.76"></div>
+    <div class="spalte a" style="--f: 0.85"></div>
+    <div class="spalte b" style="--f: 0.92"></div>
+    <div class="spalte a" style="--f: 0.97"></div>
+    <div class="spalte b" style="--f: 0.99"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+    <div class="spalte a" style="--f: 1.00"></div>
+    <div class="spalte b" style="--f: 1.00"></div>
+  </div>
+
+  <!-- ==========================================
+       SPIEL: roter Balken oben
+       ========================================== -->
+  <div id="balken">
+
+    <!-- Bereich mit Farbverlauf: rot, weiss, grün, weiss, rot -->
+    <!-- Wird nur sichtbar, wenn die Maus in die Nähe kommt -->
+    <div id="zone">
+
+      <!-- Das eigentliche Ziel: der grüne Punkt in der Mitte -->
+      <!-- Klick darauf startet die Funktion spielStarten() in script.js -->
+      <div id="ziel" onclick="spielStarten()"></div>
+
+      <!-- Erscheint nur, wenn die Maus genau auf dem Ziel ist -->
+      <!-- Jeder Buchstabe ist ein eigenes span: --i = Reihenfolge beim Tippen -->
+      <p id="hinweis" aria-label="Click to start the game"><span style="--i: 0">C</span><span style="--i: 1">l</span><span style="--i: 2">i</span><span style="--i: 3">c</span><span style="--i: 4">k</span><span style="--i: 5">&nbsp;</span><span style="--i: 6">t</span><span style="--i: 7">o</span><span style="--i: 8">&nbsp;</span><span style="--i: 9">s</span><span style="--i: 10">t</span><span style="--i: 11">a</span><span style="--i: 12">r</span><span style="--i: 13">t</span><span style="--i: 14">&nbsp;</span><span style="--i: 15">t</span><span style="--i: 16">h</span><span style="--i: 17">e</span><span style="--i: 18">&nbsp;</span><span style="--i: 19">g</span><span style="--i: 20">a</span><span style="--i: 21">m</span><span style="--i: 22">e</span></p>
+
+    </div>
+
+  </div>
+
+  <!-- Weisser Bildschirm nach dem Klick -->
+  <div id="weiss"></div>
+
+  <!-- Satz, der danach erscheint -->
+  <p id="satz" aria-label="Your best move is always the next one."><span style="--i: 0">Y</span><span style="--i: 1">o</span><span style="--i: 2">u</span><span style="--i: 3">r</span><span style="--i: 4">&nbsp;</span><span style="--i: 5">b</span><span style="--i: 6">e</span><span style="--i: 7">s</span><span style="--i: 8">t</span><span style="--i: 9">&nbsp;</span><span style="--i: 10">m</span><span style="--i: 11">o</span><span style="--i: 12">v</span><span style="--i: 13">e</span><span style="--i: 14">&nbsp;</span><span style="--i: 15">i</span><span style="--i: 16">s</span><span style="--i: 17">&nbsp;</span><span style="--i: 18">a</span><span style="--i: 19">l</span><span style="--i: 20">w</span><span style="--i: 21">a</span><span style="--i: 22">y</span><span style="--i: 23">s</span><span style="--i: 24">&nbsp;</span><span style="--i: 25">t</span><span style="--i: 26">h</span><span style="--i: 27">e</span><span style="--i: 28">&nbsp;</span><span style="--i: 29">n</span><span style="--i: 30">e</span><span style="--i: 31">x</span><span style="--i: 32">t</span><span style="--i: 33">&nbsp;</span><span style="--i: 34">o</span><span style="--i: 35">n</span><span style="--i: 36">e</span><span style="--i: 37">.</span></p>
+
+  <script src="script.js"></script>
+</body>
+</html>
