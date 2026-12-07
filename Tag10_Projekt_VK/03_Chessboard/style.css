@@ -574,9 +574,14 @@ body:hover #balken {
   position: absolute;
   bottom: calc(var(--kachel) * 0.1);
   left: 50%;
-  height: calc(var(--kachel) * 0.62);
+  height: calc(var(--kachel) * 0.72);   /* König, Dame, Turm, Läufer, Springer */
   transform: translateX(-50%);
   opacity: 0;
   animation: einblenden 1.5s ease-in-out 15s forwards;
+}
+
+/* Bauern etwas kleiner */
+.bauer {
+  height: calc(var(--kachel) * 0.5);
 }
 
