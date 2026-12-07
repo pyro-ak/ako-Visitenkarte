@@ -361,8 +361,11 @@ body:hover #balken {
   margin: 0;
   /* Balken genau so hoch wie ein Feld vom Schachbrett */
   height: calc(var(--feld) * 0.5);
-  line-height: var(--feld);
-  padding: 0 calc(var(--feld) * 0.3);
+  /* Text genau in der Mitte: Zeilenhöhe = Höhe vom Balken */
+  line-height: calc(var(--feld) * 0.5);
+  /* links etwas mehr, weil letter-spacing hinter dem letzten Buchstaben Platz macht */
+  padding: 0 calc(var(--feld) * 0.3) 0 calc(var(--feld) * 0.3 + 0.05em);
+  text-align: center;
   white-space: nowrap;
   font-family: 'Faustina', serif;
   font-style: italic;
@@ -372,8 +375,10 @@ body:hover #balken {
   color: black;
   background-color: rgba(255, 255, 255, 1);
   /* weisser Schein nach aussen */
-  box-shadow: 0 0 calc(var(--feld) * 0.5) calc(var(--feld) * 0.15) rgba(255, 255, 255, 0.9);
+  /* gleichmässig rundum: kein Versatz, weicher Rand */
+  box-shadow: 0 0 calc(var(--feld) * 0.2) calc(var(--feld) * 0.1) rgba(255, 255, 255, 0.95);
   pointer-events: none;
+  opacity: 0;
   z-index: 4;
   transition: opacity 0.3s ease-in-out;
 }
@@ -434,7 +439,8 @@ body:hover #balken {
   font-size: calc(var(--feld) * 0.45);
   color: black;
   background-color: rgba(255, 255, 255, 0.8);
-  box-shadow: 0 0 calc(var(--feld) * 0.5) calc(var(--feld) * 0.15) rgba(255, 255, 255, 0.9);
+  /* gleichmässig rundum: kein Versatz, weicher Rand */
+  box-shadow: 0 0 calc(var(--feld) * 0.2) calc(var(--feld) * 0.1) rgba(255, 255, 255, 0.95);
   pointer-events: none;
   z-index: 11;
 }
