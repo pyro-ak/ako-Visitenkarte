@@ -471,3 +471,112 @@ body:hover #balken {
     opacity: 1;
   }
 }
+
+
+/* ==========================================
+   FORTSETZUNG: KACHELBODEN MIT PERSPEKTIVE
+
+   Zeitplan ab dem Klick:
+   0s   - 2.5s   Fade ins Weiss
+   2.5s - 4s     Pause (weiss)
+   4s   - 7s     Kachelboden blendet langsam ein
+   8s   - 15s    Ansicht zoomt hinein, bis 5 x 3 Felder den Bildschirm füllen
+   15s           Figuren erscheinen
+   16s           Feldnamen erscheinen
+   ========================================== */
+
+:root {
+  /* Ein Feld. Der Boden wird am Schluss 4x vergrössert (scale(4)),
+     dann sind genau 3 Felder so hoch wie der Bildschirm.
+     (Kleiner bauen + vergrössern, weil der Browser
+     sehr grosse 3D-Flächen nicht mehr richtig zeichnet.)
+     min(): so passen am Schluss auch alle 5 Felder in die Breite */
+  --kachel: min(100vh / 12, 100vw / 20);
+}
+
+#schachbrett {
+  display: none;                 /* script.js schaltet auf "block" */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: white;
+  z-index: 12;                   /* über dem weissen Bildschirm */
+  opacity: 0;
+  animation: einblenden 3s ease-in-out 4s forwards;
+}
+
+/* Der grosse Boden: 81 Felder breit, 65 Felder tief */
+#boden {
+  position: absolute;
+  width: calc(var(--kachel) * 81);
+  height: calc(var(--kachel) * 65);
+
+  /* So liegt der Ausschnitt am Schluss genau in der Mitte */
+  left: calc(50vw - var(--kachel) * 40.5);
+  top: calc(50vh - var(--kachel) * 61.5);
+
+  /* Schachbrett-Muster: abwechselnd weiss und schwarz */
+  background-image: conic-gradient(white 0 25%, #242424 0 50%, white 0 75%, #242424 0);
+  background-size: calc(var(--kachel) * 2) calc(var(--kachel) * 2);
+
+  /* Drehpunkt = Mitte vom Ausschnitt -> Fluchtpunkt genau in der Mitte */
+  transform-origin: 50% calc(var(--kachel) * 61.5);
+
+  /* Startbild: der Boden ist nach hinten gekippt (wie Kachelmuster2) */
+  transform: perspective(220vh) translateY(25vh) rotateX(70deg) scale(3);
+  animation: hineinzoomen 7s ease-in-out 8s forwards;
+}
+
+@keyframes hineinzoomen {
+  /* Start: wie Kachelmuster2, der Ausschnitt liegt unten in der Mitte */
+  from { transform: perspective(220vh) translateY(25vh) rotateX(70deg) scale(3); }
+  /* näher heran, der Boden richtet sich langsam auf */
+  40%  { transform: perspective(220vh) translateY(18vh) rotateX(50deg) scale(3.4); }
+  /* Schluss: flach, der Ausschnitt füllt den Bildschirm */
+  to   { transform: perspective(220vh) translateY(0vh)  rotateX(0deg)  scale(4); }
+}
+
+
+/* ---------- Der Ausschnitt: 5 x 3 Felder ---------- */
+
+#ausschnitt {
+  position: absolute;
+  left: calc(var(--kachel) * 38);
+  top: calc(var(--kachel) * 60);
+  display: grid;
+  grid-template-columns: repeat(5, var(--kachel));
+  grid-template-rows: repeat(3, var(--kachel));
+}
+
+.feld {
+  position: relative;
+}
+
+/* Feldname oben links, z.B. "A3" */
+.feldname {
+  position: absolute;
+  top: calc(var(--kachel) * 0.05);
+  left: calc(var(--kachel) * 0.06);
+  font-family: 'Faustina', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: calc(var(--kachel) * 0.08);
+  color: #8C8C8C;
+  opacity: 0;
+  animation: einblenden 1.5s ease-in-out 16s forwards;
+}
+
+/* Figur: mittig, unten auf dem Feld */
+.figur {
+  position: absolute;
+  bottom: calc(var(--kachel) * 0.1);
+  left: 50%;
+  height: calc(var(--kachel) * 0.62);
+  transform: translateX(-50%);
+  opacity: 0;
+  animation: einblenden 1.5s ease-in-out 15s forwards;
+}
+

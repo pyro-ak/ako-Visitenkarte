@@ -3,7 +3,7 @@ function spielStarten() {
 
   const hinweis = document.getElementById("hinweis");
   const weiss = document.getElementById("weiss");
-  const satz = document.getElementById("satz");
+  const schachbrett = document.getElementById("schachbrett");
 
   // "Click to start the game" verschwinden lassen
   hinweis.style.display = "none";
@@ -14,7 +14,8 @@ function spielStarten() {
   // Danach ist nichts mehr anklickbar
   weiss.style.pointerEvents = "auto";
 
-  // Den Satz anzeigen. Die Buchstaben tippen sich selbst (siehe style.css):
-  // 1.5 Sekunden nachdem alles weiss ist, einer nach dem anderen
-  satz.style.display = "block";
+  // Das Schachbrett anzeigen. Der Rest läuft von selbst (siehe style.css):
+  // 1.5 Sekunden nachdem alles weiss ist, blendet es langsam ein,
+  // dann zoomt es hinein, dann erscheinen Figuren und Feldnamen
+  schachbrett.style.display = "block";
 }

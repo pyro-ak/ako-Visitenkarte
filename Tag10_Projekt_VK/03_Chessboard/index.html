@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chessboard</title>
   <!-- Schrift Faustina (Bold Italic) von Google Fonts -->
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Faustina:ital,wght@1,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Faustina:ital,wght@1,400;1,600;1,700&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 
@@ -262,6 +262,37 @@
       style="--i: 31">x</span><span style="--i: 32">t</span><span style="--i: 33">&nbsp;</span><span
       style="--i: 34">o</span><span style="--i: 35">n</span><span style="--i: 36">e</span><span style="--i: 37">.</span>
   </p>
+
+  <!-- ==========================================
+       FORTSETZUNG: Kachelboden mit Perspektive
+       Wird in script.js angezeigt (display: block).
+       Danach läuft alles von selbst (siehe style.css):
+       einblenden -> hineinzoomen -> Figuren -> Feldnamen
+       ========================================== -->
+  <div id="schachbrett">
+    <div id="boden">
+
+      <!-- Der Ausschnitt, der am Schluss den Bildschirm füllt: 5 x 3 Felder -->
+      <div id="ausschnitt">
+        <div class="feld"><span class="feldname">A3</span></div>
+        <div class="feld"><span class="feldname">B3</span></div>
+        <div class="feld"><span class="feldname">C3</span></div>
+        <div class="feld"><span class="feldname">D3</span><img class="figur" src="figuren/bauer_schwarz.svg" alt="Bauer schwarz"></div>
+        <div class="feld"><span class="feldname">E3</span><img class="figur" src="figuren/laeufer_weiss.svg" alt="Läufer weiss"></div>
+        <div class="feld"><span class="feldname">A2</span><img class="figur" src="figuren/bauer_schwarz.svg" alt="Bauer schwarz"></div>
+        <div class="feld"><span class="feldname">B2</span><img class="figur" src="figuren/bauer_weiss.svg" alt="Bauer weiss"></div>
+        <div class="feld"><span class="feldname">C2</span><img class="figur" src="figuren/bauer_schwarz.svg" alt="Bauer schwarz"></div>
+        <div class="feld"><span class="feldname">D2</span></div>
+        <div class="feld"><span class="feldname">E2</span></div>
+        <div class="feld"><span class="feldname">A1</span><img class="figur" src="figuren/turm_weiss.svg" alt="Turm weiss"></div>
+        <div class="feld"><span class="feldname">B1</span><img class="figur" src="figuren/springer_schwarz.svg" alt="Springer schwarz"></div>
+        <div class="feld"><span class="feldname">C1</span></div>
+        <div class="feld"><span class="feldname">D1</span><img class="figur" src="figuren/dame_schwarz.svg" alt="Dame schwarz"></div>
+        <div class="feld"><span class="feldname">E1</span><img class="figur" src="figuren/koenig_weiss.svg" alt="König weiss"></div>
+      </div>
+
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
