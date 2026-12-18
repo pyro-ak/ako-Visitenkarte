@@ -403,8 +403,8 @@ body:hover #balken {
   color: #3B3C59;
   font-family: 'Faustina', serif;
   font-style: italic;
-  font-weight: 700;
-  font-size: calc(var(--feld) * 0.25);
+  font-weight: 600;
+  font-size: calc(var(--feld) * 0.2);
   letter-spacing: 0.03em;
   pointer-events: none;          /* Klick geht durch auf das Ziel */
   z-index: 6;
