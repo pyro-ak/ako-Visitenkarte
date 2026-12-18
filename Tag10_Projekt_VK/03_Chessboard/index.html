@@ -276,22 +276,24 @@
     <div id="boden">
 
       <!-- Der Ausschnitt, der am Schluss den Bildschirm füllt: 5 x 3 Felder -->
+      <!-- Jede Figur gibt es zweimal: normal (schwarz/weiss) und farbig.
+           Beim Hover über das Feld wechselt sie zur farbigen Figur. -->
       <div id="ausschnitt">
         <div class="feld"><span class="feldname">A3</span></div>
         <div class="feld"><span class="feldname">B3</span></div>
         <div class="feld"><span class="feldname">C3</span></div>
-        <div class="feld"><span class="feldname">D3</span><img class="figur bauer" src="figuren/bauer_schwarz.svg" alt="Bauer schwarz"></div>
-        <div class="feld"><span class="feldname">E3</span><img class="figur" src="figuren/laeufer_weiss.svg" alt="Läufer weiss"></div>
-        <div class="feld"><span class="feldname">A2</span><img class="figur bauer" src="figuren/bauer_schwarz.svg" alt="Bauer schwarz"></div>
-        <div class="feld"><span class="feldname">B2</span><img class="figur bauer" src="figuren/bauer_weiss.svg" alt="Bauer weiss"></div>
-        <div class="feld"><span class="feldname">C2</span><img class="figur bauer" src="figuren/bauer_schwarz.svg" alt="Bauer schwarz"></div>
+        <div class="feld"><span class="feldname">D3</span><span class="figurbox"><img class="figur bauer normal" src="figuren/bauer_schwarz.svg" alt="Bauer schwarz"><img class="figur bauer farbig" src="figuren/farbig/bauer.svg" alt=""></span></div>
+        <div class="feld"><span class="feldname">E3</span><span class="figurbox"><img class="figur normal" src="figuren/laeufer_weiss.svg" alt="Läufer weiss"><img class="figur farbig" src="figuren/farbig/laeufer.svg" alt=""></span></div>
+        <div class="feld"><span class="feldname">A2</span><span class="figurbox"><img class="figur bauer normal" src="figuren/bauer_schwarz.svg" alt="Bauer schwarz"><img class="figur bauer farbig" src="figuren/farbig/bauer.svg" alt=""></span></div>
+        <div class="feld"><span class="feldname">B2</span><span class="figurbox"><img class="figur bauer normal" src="figuren/bauer_weiss.svg" alt="Bauer weiss"><img class="figur bauer farbig" src="figuren/farbig/bauer.svg" alt=""></span></div>
+        <div class="feld"><span class="feldname">C2</span><span class="figurbox"><img class="figur bauer normal" src="figuren/bauer_schwarz.svg" alt="Bauer schwarz"><img class="figur bauer farbig" src="figuren/farbig/bauer.svg" alt=""></span></div>
         <div class="feld"><span class="feldname">D2</span></div>
         <div class="feld"><span class="feldname">E2</span></div>
-        <div class="feld"><span class="feldname">A1</span><img class="figur" src="figuren/turm_weiss.svg" alt="Turm weiss"></div>
-        <div class="feld"><span class="feldname">B1</span><img class="figur" src="figuren/springer_schwarz.svg" alt="Springer schwarz"></div>
+        <div class="feld"><span class="feldname">A1</span><span class="figurbox"><img class="figur normal" src="figuren/turm_weiss.svg" alt="Turm weiss"><img class="figur farbig" src="figuren/farbig/turm.svg" alt=""></span></div>
+        <div class="feld"><span class="feldname">B1</span><span class="figurbox"><img class="figur normal" src="figuren/springer_schwarz.svg" alt="Springer schwarz"><img class="figur farbig" src="figuren/farbig/springer.svg" alt=""></span></div>
         <div class="feld"><span class="feldname">C1</span></div>
-        <div class="feld"><span class="feldname">D1</span><img class="figur" src="figuren/dame_schwarz.svg" alt="Dame schwarz"></div>
-        <div class="feld"><span class="feldname">E1</span><img class="figur" src="figuren/koenig_weiss.svg" alt="König weiss"></div>
+        <div class="feld"><span class="feldname">D1</span><span class="figurbox"><img class="figur normal" src="figuren/dame_schwarz.svg" alt="Dame schwarz"><img class="figur farbig" src="figuren/farbig/dame.svg" alt=""></span></div>
+        <div class="feld"><span class="feldname">E1</span><span class="figurbox"><img class="figur normal" src="figuren/koenig_weiss.svg" alt="König weiss"><img class="figur farbig" src="figuren/farbig/koenig.svg" alt=""></span></div>
       </div>
 
     </div>
