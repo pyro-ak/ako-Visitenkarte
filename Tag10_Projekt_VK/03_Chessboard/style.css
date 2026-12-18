@@ -397,14 +397,14 @@ body:hover #balken {
   /* left und top setzt script.js auf die Mausposition */
   /* Blase sitzt über der Maus, die Spitze zeigt genau auf den Cursor */
   transform: translate(-50%, calc(-100% - var(--feld) * 0.085));
-  padding: calc(var(--feld) * 0.055) calc(var(--feld) * 0.15);
+  padding: calc(var(--feld) * 0.045) calc(var(--feld) * 0.10);
   border-radius: calc(var(--feld) * 0.035);
   background-color: #FFB5E7;
   color: #3B3C59;
   font-family: 'Faustina', serif;
   font-style: italic;
-  font-weight: 600;
-  font-size: calc(var(--feld) * 0.14);
+  font-weight: 700;
+  font-size: calc(var(--feld) * 0.23);
   letter-spacing: 0.03em;
   pointer-events: none;          /* Klick geht durch auf das Ziel */
   z-index: 6;
