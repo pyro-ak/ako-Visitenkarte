@@ -47,10 +47,13 @@
   <!-- Das Ziel: 1 Feld breit, über die ganze Höhe, unsichtbar -->
   <!-- Ist die Maus hier, wandert die schmale Stelle vom Brett genau hierhin -->
   <!-- Klick darauf startet die Funktion spielStarten() in script.js -->
-  <div id="ziel" onclick="spielStarten()"></div>
+  <div id="ziel" onclick="spielStarten()" onmousemove="klickFolgen(event)"></div>
 
   <!-- Farbverlauf oben im Balken: pink, hellblau, grün, hellblau, pink -->
   <div id="verlauf"></div>
+
+  <!-- Click-Hinweis: Sprechblase, die der Maus folgt (siehe script.js) -->
+  <div id="klick">CLICK<div class="spitze"></div></div>
 
   <!-- Jeder Buchstabe ist ein eigenes span: --i = Reihenfolge beim Tippen -->
   <p id="hinweis" aria-label="Ready for your next move?"><span style="--i: 0">R</span><span style="--i: 1">e</span><span

@@ -378,25 +378,57 @@ body:hover #balken {
   /* gleichmässig rundum: kein Versatz, weicher Rand */
   box-shadow: 0 0 calc(var(--feld) * 0.2) calc(var(--feld) * 0.1) rgba(255, 255, 255, 0.95);
   pointer-events: none;
+  display: none;                 /* script.js zeigt ihn erst nach dem Klick */
+  z-index: 11;                   /* über dem weissen Bildschirm */
+}
+
+/* Typewriter: erscheint im Fade-Out (weisser Bildschirm).
+   1s nach dem Klick, dann alle 0.07s ein Buchstabe */
+#hinweis span {
+  animation: tippen 0.1s steps(1) both;
+  animation-delay: calc(1s + var(--i) * 0.07s);
+}
+
+
+/* ---------- Click-Hinweis (Sprechblase bei der Maus) ---------- */
+
+#klick {
+  position: fixed;
+  /* left und top setzt script.js auf die Mausposition */
+  /* Blase sitzt über der Maus, die Spitze zeigt genau auf den Cursor */
+  transform: translate(-50%, calc(-100% - var(--feld) * 0.12));
+  padding: calc(var(--feld) * 0.08) calc(var(--feld) * 0.22);
+  border-radius: calc(var(--feld) * 0.05);
+  background-color: #FFB5E7;
+  color: #3B3C59;
+  font-family: 'Faustina', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: calc(var(--feld) * 0.25);
+  letter-spacing: 0.03em;
+  pointer-events: none;          /* Klick geht durch auf das Ziel */
+  z-index: 6;
   opacity: 0;
-  z-index: 4;
   transition: opacity 0.3s ease-in-out;
 }
 
-/* Jeder Buchstabe ist zuerst unsichtbar */
-#hinweis span {
-  opacity: 0;
+/* Spitze unten: ein gedrehtes Quadrat */
+.spitze {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--feld) * -0.07);
+  width: calc(var(--feld) * 0.14);
+  height: calc(var(--feld) * 0.14);
+  background-color: #FFB5E7;
+  border-radius: 2px;
+  transform: translateX(-50%) rotate(45deg);
+  z-index: -1;
 }
 
-/* Maus auf dem Ziel: Hintergrund erscheint ... */
-#ziel:hover~#hinweis {
+/* Maus im Ziel: Sprechblase erscheint nach 0.5 Sekunden */
+#ziel:hover~#klick {
   opacity: 1;
-}
-
-/* ... und die Buchstaben erscheinen einer nach dem anderen (Typewriter) */
-#ziel:hover~#hinweis span {
-  opacity: 1;
-  transition-delay: calc(var(--i) * 0.07s);
+  transition-delay: 0.5s;
 }
 
 
