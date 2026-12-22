@@ -380,6 +380,8 @@ body:hover #balken {
   pointer-events: none;
   display: none;                 /* script.js zeigt ihn erst nach dem Klick */
   z-index: 11;                   /* über dem weissen Bildschirm */
+  /* Hintergrund und Schein erscheinen gleichzeitig mit dem ersten Buchstaben (1s) */
+  animation: einblenden 0.4s ease-in-out 1s both;
 }
 
 /* Typewriter: erscheint im Fade-Out (weisser Bildschirm).
